@@ -14,6 +14,7 @@ export const userProfile = {
   profilePicture: "",
   // Tourist
   nicPassport: "N123456789V",
+  nicImage: "",
   billingAddress: "123 Main Street, Colombo, Sri Lanka",
   savedPaymentMethods: [],
   // Agent

@@ -15,8 +15,8 @@ Use this list to verify all fields. **Registration** is the same for every user.
 | 5 | Role Selection   | Dropdown | Scope: "Role Selection Options during signup" (Tourist, Agent, Hotel Manager, Admin) |
 
 **Extra (required by role):**
-- **Agent**: NIC Number (required)
-- **Hotel Manager**: NIC Number (required)
+- **Agent**: NIC Number (required), NIC Image upload (required)
+- **Hotel Manager**: NIC Number (required), NIC Image upload (required)
 
 ---
 

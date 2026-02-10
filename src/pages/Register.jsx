@@ -14,6 +14,7 @@ export default function Register() {
     confirmPassword: "",
     role: "Tourist",
     nic: "",
+    nicImage: "",
   });
   const [errors, setErrors] = useState({});
 
@@ -27,7 +28,8 @@ export default function Register() {
     if (form.password !== form.confirmPassword) e.confirmPassword = "Passwords do not match";
     if (!ROLES.includes(form.role)) e.role = "Please select a role";
     if (form.role === "Agent" || form.role === "Hotel Manager") {
-      if (!form.nic.trim()) e.nic = "NIC is required for this role";
+      if (!form.nic.trim()) e.nic = "NIC number is required for this role";
+      if (!form.nicImage) e.nicImage = "NIC image upload is required for this role";
     }
     setErrors(e);
     return Object.keys(e).length === 0;
@@ -46,6 +48,7 @@ export default function Register() {
       address: "",
       profilePicture: "",
       nicPassport: form.nic.trim(),
+      nicImage: form.nicImage,
       billingAddress: "",
       savedPaymentMethods: [],
       businessName: "",
@@ -95,28 +98,52 @@ export default function Register() {
                   role: e.target.value,
                   // Clear NIC if switching to roles that don't require it
                   nic: e.target.value === "Agent" || e.target.value === "Hotel Manager" ? f.nic : "",
+                  nicImage: e.target.value === "Agent" || e.target.value === "Hotel Manager" ? f.nicImage : "",
                 }))
               }
               className={`w-full px-3 py-2 border rounded-lg bg-white ${errors.role ? "border-red-500" : "border-slate-300"}`}
             >
-              {ROLES.map((r) => (
+              {ROLES.filter((r) => r !== "Admin").map((r) => (
                 <option key={r} value={r}>{r}</option>
               ))}
             </select>
             {errors.role && <p className="text-red-500 text-sm mt-1">{errors.role}</p>}
           </div>
           {(form.role === "Agent" || form.role === "Hotel Manager") && (
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">NIC Number</label>
-              <input
-                type="text"
-                value={form.nic}
-                onChange={(e) => setForm((f) => ({ ...f, nic: e.target.value }))}
-                className={`w-full px-3 py-2 border rounded-lg ${errors.nic ? "border-red-500" : "border-slate-300"}`}
-                placeholder="NIC number"
-              />
-              {errors.nic && <p className="text-red-500 text-sm mt-1">{errors.nic}</p>}
-            </div>
+            <>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">NIC Number</label>
+                <input
+                  type="text"
+                  value={form.nic}
+                  onChange={(e) => setForm((f) => ({ ...f, nic: e.target.value }))}
+                  className={`w-full px-3 py-2 border rounded-lg ${errors.nic ? "border-red-500" : "border-slate-300"}`}
+                  placeholder="NIC number"
+                />
+                {errors.nic && <p className="text-red-500 text-sm mt-1">{errors.nic}</p>}
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">NIC Image (front or scanned copy)</label>
+                <input
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) {
+                      setForm((f) => ({ ...f, nicImage: "" }));
+                      return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = () => {
+                      setForm((f) => ({ ...f, nicImage: reader.result || "" }));
+                    };
+                    reader.readAsDataURL(file);
+                  }}
+                  className="w-full text-sm text-slate-700"
+                />
+                {errors.nicImage && <p className="text-red-500 text-sm mt-1">{errors.nicImage}</p>}
+              </div>
+            </>
           )}
           <div>
             <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
